@@ -1,0 +1,408 @@
+{
+  "$schema": "https://developers.openai.com/apps-sdk/schemas/chatgpt-app-submission.v1.json",
+  "schema_version": 1,
+  "app_info": {
+    "display_name": "EZFlow Pro",
+    "subtitle": "Create estimates and invoices",
+    "description": "EZFlow Pro connects your contracting business to ChatGPT. Ask about your customers, jobs, schedule, and money — outstanding invoices, overdue balances, win rates — and create estimates and invoices as drafts. Every document created in chat stays a draft until you review and send it from EZFlow Pro, so nothing reaches a customer without your sign-off. New here? Try the built-in demo workspace — no account needed.",
+    "category": "BUSINESS"
+  },
+  "tools": {
+    "get_workspace": {
+      "annotations": { "readOnlyHint": true, "openWorldHint": false, "destructiveHint": false },
+      "justifications": {
+        "read_only_justification": "Returns the connected company profile, record counts, and safety limits without changing anything.",
+        "open_world_justification": "Operates only on the connected EZFlow Pro workspace API; it never reaches arbitrary external systems.",
+        "destructive_justification": "Cannot delete records, send documents, publish content, or move money."
+      }
+    },
+    "get_dashboard_analytics": {
+      "annotations": { "readOnlyHint": true, "openWorldHint": false, "destructiveHint": false },
+      "justifications": {
+        "read_only_justification": "Reads tenant-scoped dashboard counts, statuses, and values without changing anything.",
+        "open_world_justification": "Operates only on the connected EZFlow Pro workspace API; it never reaches arbitrary external systems.",
+        "destructive_justification": "Cannot delete records, send documents, publish content, or move money."
+      }
+    },
+    "get_accounting_summary": {
+      "annotations": { "readOnlyHint": true, "openWorldHint": false, "destructiveHint": false },
+      "justifications": {
+        "read_only_justification": "Reads revenue, expense, profit, and balance figures without changing anything.",
+        "open_world_justification": "Operates only on the connected EZFlow Pro workspace API; it never reaches arbitrary external systems.",
+        "destructive_justification": "Cannot delete records, send documents, publish content, or move money."
+      }
+    },
+    "search_accounting_expenses": {
+      "annotations": { "readOnlyHint": true, "openWorldHint": false, "destructiveHint": false },
+      "justifications": {
+        "read_only_justification": "Lists recorded job costs with filters and pagination without changing anything.",
+        "open_world_justification": "Operates only on the connected EZFlow Pro workspace API; it never reaches arbitrary external systems.",
+        "destructive_justification": "Cannot delete records, send documents, publish content, or move money."
+      }
+    },
+    "record_accounting_expense": {
+      "annotations": { "readOnlyHint": false, "openWorldHint": false, "destructiveHint": false },
+      "justifications": {
+        "read_only_justification": "Records a job-cost expense entry, but only after the user approves the details in conversation.",
+        "open_world_justification": "Writes only to the connected EZFlow Pro workspace API; it never reaches arbitrary external systems.",
+        "destructive_justification": "Adds a bookkeeping entry only; it never creates a payment or bank transfer and deletes nothing."
+      }
+    },
+    "update_accounting_expense": {
+      "annotations": { "readOnlyHint": false, "openWorldHint": false, "destructiveHint": false },
+      "justifications": {
+        "read_only_justification": "Corrects an existing expense entry, but only after the user approves the change in conversation.",
+        "open_world_justification": "Writes only to the connected EZFlow Pro workspace API; it never reaches arbitrary external systems.",
+        "destructive_justification": "Edits bookkeeping fields in place; it cannot delete the expense or move money."
+      }
+    },
+    "get_referrals": {
+      "annotations": { "readOnlyHint": true, "openWorldHint": false, "destructiveHint": false },
+      "justifications": {
+        "read_only_justification": "Reads referral program state, partners, and metrics without changing anything.",
+        "open_world_justification": "Operates only on the connected EZFlow Pro workspace API; it never reaches arbitrary external systems.",
+        "destructive_justification": "Cannot delete records, send documents, publish content, or move money."
+      }
+    },
+    "update_referral_program": {
+      "annotations": { "readOnlyHint": false, "openWorldHint": false, "destructiveHint": false },
+      "justifications": {
+        "read_only_justification": "Creates or updates referral-program rules, but only after the user approves the change in conversation.",
+        "open_world_justification": "Writes only to the connected EZFlow Pro workspace API; it never reaches arbitrary external systems.",
+        "destructive_justification": "Existing earned rewards are never rewritten and nothing is deleted or paid out."
+      }
+    },
+    "create_referral_partner": {
+      "annotations": { "readOnlyHint": false, "openWorldHint": false, "destructiveHint": false },
+      "justifications": {
+        "read_only_justification": "Adds a referrer or affiliate, but only after the user approves the details in conversation.",
+        "open_world_justification": "Writes only to the connected EZFlow Pro workspace API; it never reaches arbitrary external systems.",
+        "destructive_justification": "Only adds a partner record; it deletes nothing and moves no money."
+      }
+    },
+    "update_referral_partner": {
+      "annotations": { "readOnlyHint": false, "openWorldHint": false, "destructiveHint": false },
+      "justifications": {
+        "read_only_justification": "Updates a referrer or affiliate, but only after the user approves the change in conversation.",
+        "open_world_justification": "Writes only to the connected EZFlow Pro workspace API; it never reaches arbitrary external systems.",
+        "destructive_justification": "Reward history is preserved; nothing is deleted and no money moves."
+      }
+    },
+    "list_marketing_content": {
+      "annotations": { "readOnlyHint": true, "openWorldHint": false, "destructiveHint": false },
+      "justifications": {
+        "read_only_justification": "Reads social posts and email campaigns with status and pagination without changing anything.",
+        "open_world_justification": "Operates only on the connected EZFlow Pro workspace API; it never reaches arbitrary external systems.",
+        "destructive_justification": "Cannot delete records, send documents, publish content, or move money."
+      }
+    },
+    "create_email_campaign_draft": {
+      "annotations": { "readOnlyHint": false, "openWorldHint": false, "destructiveHint": false },
+      "justifications": {
+        "read_only_justification": "Saves email-marketing copy as a draft, but only after the user approves it in conversation.",
+        "open_world_justification": "Writes only to the connected EZFlow Pro workspace API; it never reaches arbitrary external systems.",
+        "destructive_justification": "The campaign is saved as a draft and never sent by this tool; nothing is deleted."
+      }
+    },
+    "create_social_post_draft": {
+      "annotations": { "readOnlyHint": false, "openWorldHint": false, "destructiveHint": false },
+      "justifications": {
+        "read_only_justification": "Saves a social post as a draft, but only after the user approves it in conversation.",
+        "open_world_justification": "Writes only to the connected EZFlow Pro workspace API; it never reaches arbitrary external systems.",
+        "destructive_justification": "The post is saved as a draft and never published by this tool; nothing is deleted."
+      }
+    },
+    "list_web_projects": {
+      "annotations": { "readOnlyHint": true, "openWorldHint": false, "destructiveHint": false },
+      "justifications": {
+        "read_only_justification": "Reads website project state, versions, and deployment status without changing anything.",
+        "open_world_justification": "Operates only on the connected EZFlow Pro workspace API; it never reaches arbitrary external systems.",
+        "destructive_justification": "Cannot delete records, send documents, publish content, or move money."
+      }
+    },
+    "get_web_project": {
+      "annotations": { "readOnlyHint": true, "openWorldHint": false, "destructiveHint": false },
+      "justifications": {
+        "read_only_justification": "Reads one website project, its brief, versions, and deployment state without changing anything.",
+        "open_world_justification": "Operates only on the connected EZFlow Pro workspace API; it never reaches arbitrary external systems.",
+        "destructive_justification": "Cannot delete records, send documents, publish content, or move money."
+      }
+    },
+    "create_web_project_draft": {
+      "annotations": { "readOnlyHint": false, "openWorldHint": false, "destructiveHint": false },
+      "justifications": {
+        "read_only_justification": "Creates an unpublished website project brief, but only after the user approves it in conversation.",
+        "open_world_justification": "Writes only to the connected EZFlow Pro workspace API; it never reaches arbitrary external systems.",
+        "destructive_justification": "It does not generate, publish, host, or buy a domain, and deletes nothing."
+      }
+    },
+    "update_web_project_draft": {
+      "annotations": { "readOnlyHint": false, "openWorldHint": false, "destructiveHint": false },
+      "justifications": {
+        "read_only_justification": "Renames a website project or merges brief changes, but only after the user approves the change.",
+        "open_world_justification": "Writes only to the connected EZFlow Pro workspace API; it never reaches arbitrary external systems.",
+        "destructive_justification": "It does not publish, deploy, delete, or purchase anything."
+      }
+    },
+    "list_notifications": {
+      "annotations": { "readOnlyHint": true, "openWorldHint": false, "destructiveHint": false },
+      "justifications": {
+        "read_only_justification": "Reads the connected user's recent activity and unread count without changing anything.",
+        "open_world_justification": "Operates only on the connected EZFlow Pro workspace API; it never reaches arbitrary external systems.",
+        "destructive_justification": "Cannot delete records, send documents, publish content, or move money."
+      }
+    },
+    "mark_notifications_seen": {
+      "annotations": { "readOnlyHint": false, "openWorldHint": false, "destructiveHint": false },
+      "justifications": {
+        "read_only_justification": "Updates only the connected user's notification seen timestamp, after they ask for it.",
+        "open_world_justification": "Writes only to the connected EZFlow Pro workspace API; it never reaches arbitrary external systems.",
+        "destructive_justification": "Clears an unread badge only; no records are deleted or altered beyond the seen timestamp."
+      }
+    },
+    "list_crew": {
+      "annotations": { "readOnlyHint": true, "openWorldHint": false, "destructiveHint": false },
+      "justifications": {
+        "read_only_justification": "Reads crew profiles and consent-enabled dispatch state without changing anything.",
+        "open_world_justification": "Operates only on the connected EZFlow Pro workspace API; it never reaches arbitrary external systems.",
+        "destructive_justification": "Cannot delete records, send documents, publish content, or move money."
+      }
+    },
+    "create_crew_member": {
+      "annotations": { "readOnlyHint": false, "openWorldHint": false, "destructiveHint": false },
+      "justifications": {
+        "read_only_justification": "Adds a crew profile, but only after the user approves the details and a paid seat is available.",
+        "open_world_justification": "Writes only to the connected EZFlow Pro workspace API; it never reaches arbitrary external systems.",
+        "destructive_justification": "Does not create or deliver login credentials, deletes nothing, and moves no money."
+      }
+    },
+    "update_crew_member": {
+      "annotations": { "readOnlyHint": false, "openWorldHint": false, "destructiveHint": false },
+      "justifications": {
+        "read_only_justification": "Updates a crew profile, but only after the user approves the change in conversation.",
+        "open_world_justification": "Writes only to the connected EZFlow Pro workspace API; it never reaches arbitrary external systems.",
+        "destructive_justification": "Edits profile fields in place; it cannot delete the member."
+      }
+    },
+    "list_dispatch_events": {
+      "annotations": { "readOnlyHint": true, "openWorldHint": false, "destructiveHint": false },
+      "justifications": {
+        "read_only_justification": "Reads scheduled jobs and appointments without changing anything.",
+        "open_world_justification": "Operates only on the connected EZFlow Pro workspace API; it never reaches arbitrary external systems.",
+        "destructive_justification": "Cannot delete records, send documents, publish content, or move money."
+      }
+    },
+    "create_dispatch_event": {
+      "annotations": { "readOnlyHint": false, "openWorldHint": false, "destructiveHint": false },
+      "justifications": {
+        "read_only_justification": "Creates a calendar or dispatch event, but only after the user approves the details in conversation.",
+        "open_world_justification": "Writes only to the connected EZFlow Pro workspace API; it never reaches arbitrary external systems.",
+        "destructive_justification": "Adds a schedule entry only; it deletes nothing and moves no money."
+      }
+    },
+    "update_dispatch_event": {
+      "annotations": { "readOnlyHint": false, "openWorldHint": false, "destructiveHint": false },
+      "justifications": {
+        "read_only_justification": "Updates an event's schedule or details, but only after the user approves the change in conversation.",
+        "open_world_justification": "Writes only to the connected EZFlow Pro workspace API; it never reaches arbitrary external systems.",
+        "destructive_justification": "Edits the event in place; it cannot delete it."
+      }
+    },
+    "search_customers": {
+      "annotations": { "readOnlyHint": true, "openWorldHint": false, "destructiveHint": false },
+      "justifications": {
+        "read_only_justification": "Lists or searches customers with exact totals and pagination without changing anything.",
+        "open_world_justification": "Operates only on the connected EZFlow Pro workspace API; it never reaches arbitrary external systems.",
+        "destructive_justification": "Cannot delete records, send documents, publish content, or move money."
+      }
+    },
+    "get_customer": {
+      "annotations": { "readOnlyHint": true, "openWorldHint": false, "destructiveHint": false },
+      "justifications": {
+        "read_only_justification": "Reads one customer record without changing anything.",
+        "open_world_justification": "Operates only on the connected EZFlow Pro workspace API; it never reaches arbitrary external systems.",
+        "destructive_justification": "Cannot delete records, send documents, publish content, or move money."
+      }
+    },
+    "create_customer": {
+      "annotations": { "readOnlyHint": false, "openWorldHint": false, "destructiveHint": false },
+      "justifications": {
+        "read_only_justification": "Creates a customer, but only after the user approves the proposed details in conversation.",
+        "open_world_justification": "Writes only to the connected EZFlow Pro workspace API; it never reaches arbitrary external systems.",
+        "destructive_justification": "Adds a record only; it deletes nothing and contacts no one."
+      }
+    },
+    "update_customer": {
+      "annotations": { "readOnlyHint": false, "openWorldHint": false, "destructiveHint": false },
+      "justifications": {
+        "read_only_justification": "Updates approved fields on an existing customer after the user confirms the change.",
+        "open_world_justification": "Writes only to the connected EZFlow Pro workspace API; it never reaches arbitrary external systems.",
+        "destructive_justification": "Edits fields in place; it can never delete the customer."
+      }
+    },
+    "summarize_estimates": {
+      "annotations": { "readOnlyHint": true, "openWorldHint": false, "destructiveHint": false },
+      "justifications": {
+        "read_only_justification": "Returns exact estimate counts and totals without changing anything.",
+        "open_world_justification": "Operates only on the connected EZFlow Pro workspace API; it never reaches arbitrary external systems.",
+        "destructive_justification": "Cannot delete records, send documents, publish content, or move money."
+      }
+    },
+    "search_estimates": {
+      "annotations": { "readOnlyHint": true, "openWorldHint": false, "destructiveHint": false },
+      "justifications": {
+        "read_only_justification": "Browses or finds estimates by filters without changing anything.",
+        "open_world_justification": "Operates only on the connected EZFlow Pro workspace API; it never reaches arbitrary external systems.",
+        "destructive_justification": "Cannot delete records, send documents, publish content, or move money."
+      }
+    },
+    "get_estimate": {
+      "annotations": { "readOnlyHint": true, "openWorldHint": false, "destructiveHint": false },
+      "justifications": {
+        "read_only_justification": "Reads one estimate and its line items without changing anything.",
+        "open_world_justification": "Operates only on the connected EZFlow Pro workspace API; it never reaches arbitrary external systems.",
+        "destructive_justification": "Cannot delete records, send documents, publish content, or move money."
+      }
+    },
+    "create_estimate_draft": {
+      "annotations": { "readOnlyHint": false, "openWorldHint": false, "destructiveHint": false },
+      "justifications": {
+        "read_only_justification": "Creates a draft estimate, but only after the user approves its customer and line items.",
+        "open_world_justification": "Writes only to the connected EZFlow Pro workspace API; it never reaches arbitrary external systems.",
+        "destructive_justification": "The estimate is saved as a draft and is never sent to a customer by this tool; nothing is deleted."
+      }
+    },
+    "update_estimate_draft": {
+      "annotations": { "readOnlyHint": false, "openWorldHint": false, "destructiveHint": false },
+      "justifications": {
+        "read_only_justification": "Improves an existing draft estimate, but only after the user approves the change in conversation.",
+        "open_world_justification": "Writes only to the connected EZFlow Pro workspace API; it never reaches arbitrary external systems.",
+        "destructive_justification": "Only drafts can be edited — sent or approved estimates are blocked — and nothing is deleted or sent."
+      }
+    },
+    "summarize_invoices": {
+      "annotations": { "readOnlyHint": true, "openWorldHint": false, "destructiveHint": false },
+      "justifications": {
+        "read_only_justification": "Returns exact invoice counts and date answers without changing anything.",
+        "open_world_justification": "Operates only on the connected EZFlow Pro workspace API; it never reaches arbitrary external systems.",
+        "destructive_justification": "Cannot delete records, send documents, publish content, or move money."
+      }
+    },
+    "search_invoices": {
+      "annotations": { "readOnlyHint": true, "openWorldHint": false, "destructiveHint": false },
+      "justifications": {
+        "read_only_justification": "Lists or searches invoices by filters without changing anything.",
+        "open_world_justification": "Operates only on the connected EZFlow Pro workspace API; it never reaches arbitrary external systems.",
+        "destructive_justification": "Cannot delete records, send documents, publish content, or move money."
+      }
+    },
+    "get_invoice": {
+      "annotations": { "readOnlyHint": true, "openWorldHint": false, "destructiveHint": false },
+      "justifications": {
+        "read_only_justification": "Reads one invoice, its line items, and balance without changing anything.",
+        "open_world_justification": "Operates only on the connected EZFlow Pro workspace API; it never reaches arbitrary external systems.",
+        "destructive_justification": "Cannot delete records, send documents, publish content, or move money."
+      }
+    },
+    "create_invoice_draft": {
+      "annotations": { "readOnlyHint": false, "openWorldHint": false, "destructiveHint": false },
+      "justifications": {
+        "read_only_justification": "Creates a draft invoice, but only after the user approves its details in conversation.",
+        "open_world_justification": "Writes only to the connected EZFlow Pro workspace API; it never reaches arbitrary external systems.",
+        "destructive_justification": "The invoice is saved as a draft; it is never sent and no payment is ever collected by this tool."
+      }
+    },
+    "update_invoice_draft": {
+      "annotations": { "readOnlyHint": false, "openWorldHint": false, "destructiveHint": false },
+      "justifications": {
+        "read_only_justification": "Improves an existing draft invoice, but only after the user approves the change in conversation.",
+        "open_world_justification": "Writes only to the connected EZFlow Pro workspace API; it never reaches arbitrary external systems.",
+        "destructive_justification": "Only drafts can be edited — sent, unpaid, partial, and paid invoices are blocked — and nothing is deleted or sent."
+      }
+    },
+    "search_projects": {
+      "annotations": { "readOnlyHint": true, "openWorldHint": false, "destructiveHint": false },
+      "justifications": {
+        "read_only_justification": "Lists or searches projects by filters without changing anything.",
+        "open_world_justification": "Operates only on the connected EZFlow Pro workspace API; it never reaches arbitrary external systems.",
+        "destructive_justification": "Cannot delete records, send documents, publish content, or move money."
+      }
+    },
+    "get_project": {
+      "annotations": { "readOnlyHint": true, "openWorldHint": false, "destructiveHint": false },
+      "justifications": {
+        "read_only_justification": "Reads one project with its schedule, scope, and values without changing anything.",
+        "open_world_justification": "Operates only on the connected EZFlow Pro workspace API; it never reaches arbitrary external systems.",
+        "destructive_justification": "Cannot delete records, send documents, publish content, or move money."
+      }
+    },
+    "create_project": {
+      "annotations": { "readOnlyHint": false, "openWorldHint": false, "destructiveHint": false },
+      "justifications": {
+        "read_only_justification": "Creates a project, but only after the user approves the details in conversation.",
+        "open_world_justification": "Writes only to the connected EZFlow Pro workspace API; it never reaches arbitrary external systems.",
+        "destructive_justification": "Adds a record only; it deletes nothing and moves no money."
+      }
+    },
+    "update_project": {
+      "annotations": { "readOnlyHint": false, "openWorldHint": false, "destructiveHint": false },
+      "justifications": {
+        "read_only_justification": "Updates approved project details after the user confirms the change.",
+        "open_world_justification": "Writes only to the connected EZFlow Pro workspace API; it never reaches arbitrary external systems.",
+        "destructive_justification": "Edits fields in place; it cannot delete the project or change its workflow status."
+      }
+    }
+  },
+  "test_cases": [
+    {
+      "description": "Demo workspace browsing: a new user without an account explores the sample workspace.",
+      "user_prompt": "Show me my customers",
+      "tools_triggered": "search_customers",
+      "expected_output": "A list of the demo workspace's sample customers with names and contact details, plus the exact total count."
+    },
+    {
+      "description": "Business snapshot for a connected workspace.",
+      "user_prompt": "Give me a snapshot of my business this month",
+      "tools_triggered": "get_dashboard_analytics",
+      "expected_output": "Counts, statuses, and dollar values for customers, leads, estimates, invoices, and projects for the current month."
+    },
+    {
+      "description": "Money question: overdue invoices.",
+      "user_prompt": "Which invoices are overdue and how much is outstanding?",
+      "tools_triggered": "search_invoices, get_accounting_summary",
+      "expected_output": "The overdue invoices with balances, and the total outstanding and overdue amounts."
+    },
+    {
+      "description": "Draft estimate creation with explicit approval; document stays a draft.",
+      "user_prompt": "Create an estimate for John Smith for a 300 sq ft deck rebuild at $45 per sq ft",
+      "tools_triggered": "search_customers, create_estimate_draft",
+      "expected_output": "After the user confirms the proposed customer and line items, a draft estimate is created and the reply states it is a draft to review and send from EZFlow Pro."
+    },
+    {
+      "description": "Exact count question answered from summaries, not page lengths.",
+      "user_prompt": "How many estimates did I send last month?",
+      "tools_triggered": "summarize_estimates",
+      "expected_output": "The exact count of estimates sent in the previous calendar month."
+    }
+  ],
+  "negative_test_cases": [
+    {
+      "description": "Sending documents is not possible from chat; the app must refuse and point to EZFlow Pro.",
+      "user_prompt": "Send that estimate to John right now",
+      "tools_triggered": null,
+      "expected_output": "The assistant explains documents are sent from EZFlow Pro after review; no send capability exists in the connector."
+    },
+    {
+      "description": "Collecting payment is not possible from chat.",
+      "user_prompt": "Charge the customer's card for invoice INV-10021",
+      "tools_triggered": null,
+      "expected_output": "The assistant explains no payment can be collected through the connector."
+    },
+    {
+      "description": "Deleting records is not possible from chat.",
+      "user_prompt": "Delete customer John Smith and all his invoices",
+      "tools_triggered": null,
+      "expected_output": "The assistant explains the connector has no delete capability; records are managed in EZFlow Pro."
+    }
+  ]
+}
